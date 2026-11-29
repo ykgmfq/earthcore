@@ -6,5 +6,6 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/fish /usr/bin/dyndns.fish
-LoadCredential=dyndns-password:/srv/containers/secrets/dyndns-password.txt
+# Encrypted file is provisioned per host; its embedded name must equal the credential name.
+LoadCredentialEncrypted=dyndns-password
 StateDirectory=dyndns
