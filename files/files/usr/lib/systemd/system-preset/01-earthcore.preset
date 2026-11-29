@@ -2,3 +2,4 @@ enable systemd-oomd.service
 enable rpm-ostreed-automatic.timer
 enable podman-auto-update.timer
 enable image-prune.timer
+enable earthcore-signed-autorebase.service

@@ -22,12 +22,8 @@ rpm-ostree rebase ostree-unverified-registry:ghcr.io/ykgmfq/earthcore:latest
 systemctl reboot
 ```
 
-The image ships the key and the matching policy, so after the reboot the host can switch to the verified image:
-
-```sh
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ykgmfq/earthcore:latest
-systemctl reboot
-```
+The image ships the key and the matching policy, so after the reboot the host switches to the verified image on its own and reboots once more.
+No second manual rebase is needed.
 
 ## Local work
 

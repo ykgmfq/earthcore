@@ -1,0 +1,14 @@
+[Unit]
+Description = Rebase from the unverified earthcore image to the signed one and reboot
+After = network-online.target
+Wants = network-online.target
+
+[Service]
+Type = oneshot
+StandardOutput = journal+console
+ExecCondition = /usr/bin/bash -c "rpm-ostree status -b | grep -qF ostree-unverified-registry:ghcr.io/ykgmfq/earthcore"
+ExecStart = /usr/bin/rpm-ostree rebase --bypass-driver ostree-image-signed:docker://ghcr.io/ykgmfq/earthcore:latest
+ExecStart = /usr/bin/systemctl reboot
+
+[Install]
+WantedBy = multi-user.target
