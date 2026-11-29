@@ -1,0 +1,10 @@
+[Unit]
+After = network-online.target
+Requires = network-online.target
+
+[Service]
+ExecStart = /usr/bin/fish build.fish
+Restart = on-failure
+RestartSec = 1h
+Type = oneshot
+Slice=prod-builders.slice

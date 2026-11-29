@@ -1,0 +1,7 @@
+[Timer]
+OnCalendar = *:10
+Persistent = true
+RandomizedDelaySec = 2m
+
+[Install]
+WantedBy = timers.target

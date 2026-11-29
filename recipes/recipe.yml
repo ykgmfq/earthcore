@@ -13,6 +13,8 @@ modules:
       packages:
         - buildah
         - fish
+        - htop
+        - setroubleshoot
         - systempub
   - type: files
     files:
