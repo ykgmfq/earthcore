@@ -1,0 +1,14 @@
+[Unit]
+After = network-online.target
+Requires = network-online.target
+# The timer resets the start limit each cycle
+StartLimitIntervalSec = 1h
+StartLimitBurst = 3
+
+[Service]
+User = syncoid
+Type = oneshot
+Restart = on-failure
+RestartSec = 10min
+TimeoutStartSec = 12h
+ExecStart = /usr/sbin/syncoid --version

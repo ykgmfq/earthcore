@@ -1,0 +1,9 @@
+[Unit]
+Description=Image build
+
+[Timer]
+OnCalendar = Fri 23:00
+Persistent = true
+
+[Install]
+WantedBy = podman-auto-update.timer

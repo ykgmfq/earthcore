@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish this host's IPv6 address to the DynDNS provider as an AAAA record
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/fish /usr/bin/dyndns.fish
+LoadCredential=dyndns-password:/srv/containers/secrets/dyndns-password.txt
+StateDirectory=dyndns
