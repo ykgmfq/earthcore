@@ -11,6 +11,7 @@ modules:
         - adneos/systempub
     install:
       packages:
+        - buildah
         - fish
         - systempub
   - type: files

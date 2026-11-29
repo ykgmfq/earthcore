@@ -1,0 +1,5 @@
+[Unit]
+Description=Image build queue
+
+[Slice]
+ConcurrencySoftMax=2
